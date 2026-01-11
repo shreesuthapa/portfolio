@@ -16,8 +16,11 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand" aria-label="Home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Shreesu</span>
+        <button class="theme-toggle small" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon">☾</span>
+        </button>
+        <!-- <span class="brand-dot" aria-hidden="true"></span> -->
+        <span>Shreesu Thapa</span>
       </div>
 
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
@@ -29,7 +32,6 @@
         <a data-section="experience">Experience</a>
         <a data-section="projects">Projects</a>
         <a data-section="skills">Skills</a>
-        <a data-section="contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
@@ -39,65 +41,20 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-left">
-          <p class="kicker" data-reveal>Backend • Integrations • APIs</p>
-
-          <h1 class="title" data-reveal>
-            Hi, I’m <span class="accent">Shreesu Thapa</span><br />
-            a <span class="accent">.NET (C#)</span> developer.
-          </h1>
-
-          <p class="subtitle" data-reveal>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title" data-reveal>Shreesu Thapa</h1>
+          <p class="hero-subtitle" data-reveal>.NET Developer</p>
+          <p class="hero-description" data-reveal>
             I build scalable backend services, database-driven systems, and API integrations.
-            Currently working as an Software Developer.
           </p>
 
-          <div class="hero-actions" data-reveal>
-            <a class="btn primary" href="#projects">View projects</a>
-            <a class="btn" href="resume.pdf" target="_blank" rel="noreferrer">View Resume</a>
-            <a class="btn" href="resume.pdf" download>Download Resume</a>
-          </div>
+          <p class="hero-email" data-reveal>tshreesu@gmail.com</p>
 
-          <div class="meta" data-reveal>
-            <span class="pill">Lalitpur, Nepal</span>
-            <span class="pill">ASP.NET Core</span>
-            <span class="pill">SQL</span>
-            <span class="pill">Azure DevOps</span>
-          </div>
-        </div>
-
-        <div class="hero-right" data-reveal>
-          <div class="card profile">
-            <div class="avatar" aria-hidden="true">
-              <span>ST</span>
-            </div>
-            <div>
-              <h2 class="profile-name">Shreesu Thapa</h2>
-              <p class="profile-role">Software Developer • .NET</p>
-
-              <div class="profile-links">
-                <!-- Replace these with your real links -->
-                <a href="https://github.com/shreesuthapa" target="_blank" rel="noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/shreesu-thapa-8394172a6/" target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href="resume.pdf" target="_blank" rel="noreferrer">Resume</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="card stats" data-reveal>
-            <div class="stat">
-              <div class="stat-num">.NET</div>
-              <div class="stat-label">ASP.NET Core • MVC • Blazor</div>
-            </div>
-            <div class="stat">
-              <div class="stat-num">API</div>
-              <div class="stat-label">REST • Swagger • Postman</div>
-            </div>
-            <div class="stat">
-              <div class="stat-num">DB</div>
-              <div class="stat-label">SQL Server • MySQL • PostgreSQL • MongooDB </div>
-            </div>
+          <div class="hero-links" data-reveal>
+            <a href="https://github.com/shreesuthapa" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/shreesu-thapa-8394172a6/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="resume.pdf" target="_blank" rel="noreferrer">Resume</a>
           </div>
         </div>
       </div>
@@ -108,25 +65,23 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>About</h2>
-          <p>A quick intro — short and clear.</p>
         </div>
 
-        <div class="grid two">
-          <div class="card" data-reveal>
-            <h3>Who I am</h3>
-            <p>
-              I’m a backend-focused developer working with <strong>C#</strong> and <strong>ASP.NET Core</strong>.
-              I enjoy building APIs, integrating services, and designing database-driven features.
-            </p>
-          </div>
-
-          <div class="card" data-reveal>
-            <h3>What I’m aiming for</h3>
-            <p>
-              I’m looking for opportunities where I can contribute to real backend systems,
-              improve performance, and grow in system design and clean architecture.
-            </p>
-          </div>
+        <div class="about-content" data-reveal>
+          <p>
+            Back in 2022, I started my journey into software development with a focus on .NET technologies.
+            What began as learning C# and ASP.NET has evolved into a passion for building scalable backend systems
+            and robust APIs that power real-world applications.
+          </p>
+          <p>
+            I specialize in backend development using ASP.NET Core, Entity Framework, and SQL Server,
+            with experience in building RESTful APIs, integrating third-party services, and optimizing database performance.
+            My goal is to create efficient, maintainable solutions that solve complex business problems.
+          </p>
+          <p>
+            When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects,
+            or enjoying the beautiful landscapes of Nepal.
+          </p>
         </div>
       </div>
     </section>
@@ -136,53 +91,75 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>Experience</h2>
-          <p>Highlights from my roles.</p>
         </div>
 
-        <div class="timeline">
-          <div class="t-item card" data-reveal>
-            <div class="t-top">
+        <div class="experience-list">
+          <div class="experience-item" data-reveal>
+            <div class="experience-header">
               <h3>Software Developer — Vertex Special Technology</h3>
-              <span class="t-date">Apr 2024 — Present</span>
+              <span class="experience-date">Apr 2024 — Present</span>
             </div>
-            <ul>
-              <li>Designed and implemented a CAN Inventory Management System (Cricket Association Nepal).</li>
-              <li>Built a teleplant detector app (FAO) to identify plant diseases and connect farmers to support.</li>
-              <li>Contributed to an accounting project (NowDink) and improved business processes.</li>
-              <li>Worked with Angular team, built REST endpoints, improved client-server communication.</li>
-              <li>Documented APIs with Swagger; used AWS basics where needed.</li>
-            </ul>
+            <p class="experience-description">
+              Leading development of multiple client projects including inventory management systems,
+              AI-powered plant disease detection, and accounting platforms. Collaborating with cross-functional
+              teams to deliver scalable solutions.
+            </p>
+            <div class="experience-tech">
+              <span>C#</span>
+              <span>ASP.NET Core</span>
+              <span>SQL Server</span>
+              <span>Azure</span>
+              <span>Angular</span>
+              <span>REST APIs</span>
+            </div>
           </div>
 
-          <div class="t-item card" data-reveal>
-            <div class="t-top">
+          <div class="experience-item" data-reveal>
+            <div class="experience-header">
               <h3>Software Developer — Innovate Tech</h3>
-              <span class="t-date">Jan 2023 — Apr 2024</span>
+              <span class="experience-date">Jan 2023 — Apr 2024</span>
             </div>
-            <ul>
-              <li>Contributed to “My Second Teacher” / “Home School Asia”.</li>
-              <li>Delivered features to improve user experience across educational platforms.</li>
-            </ul>
+            <p class="experience-description">
+              Developed and maintained educational platforms serving thousands of users.
+              Built robust backend systems and APIs for learning management solutions.
+            </p>
+            <div class="experience-tech">
+              <span>.NET</span>
+              <span>C#</span>
+              <span>ASP.NET MVC</span>
+              <span>Entity Framework</span>
+              <span>SQL Server</span>
+            </div>
           </div>
 
-          <div class="t-item card" data-reveal>
-            <div class="t-top">
+          <div class="experience-item" data-reveal>
+            <div class="experience-header">
               <h3>.NET Trainee — Innovate Tech</h3>
-              <span class="t-date">Aug 2022 — Jan 2023</span>
+              <span class="experience-date">Aug 2022 — Jan 2023</span>
             </div>
-            <ul>
-              <li>Built hands-on features in .NET and strengthened backend fundamentals.</li>
-            </ul>
+            <p class="experience-description">
+              Built hands-on features in .NET and strengthened backend fundamentals through practical development experience.
+            </p>
+            <div class="experience-tech">
+              <span>C#</span>
+              <span>.NET</span>
+              <span>ASP.NET</span>
+            </div>
           </div>
 
-          <div class="t-item card" data-reveal>
-            <div class="t-top">
-              <h3>IVY Ingestion — Innovate Tech</h3>
-              <span class="t-date">Jun 2022 — Aug 2022</span>
+          <div class="experience-item" data-reveal>
+            <div class="experience-header">
+              <h3>Content Processing Intern — Innovate Tech</h3>
+              <span class="experience-date">Jun 2022 — Aug 2022</span>
             </div>
-            <ul>
-              <li>Improved content flow and supported document quality checks.</li>
-            </ul>
+            <p class="experience-description">
+              Improved content processing workflows and supported document quality assurance for educational materials.
+            </p>
+            <div class="experience-tech">
+              <span>Content Management</span>
+              <span>Quality Assurance</span>
+              <span>Documentation</span>
+            </div>
           </div>
         </div>
       </div>
@@ -193,32 +170,40 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>Projects</h2>
-          <p>Add your real project links when ready.</p>
         </div>
 
         <div class="grid three">
           <article class="card project" data-reveal>
-            <div class="project-top">
-              <h3>MySecond Teacher</h3>
-              <span class="tag">API • Integration</span>
+            <h3>MySecond Teacher</h3>
+            <p>Online learning platform with comprehensive course management and student progress tracking.</p>
+            <div class="project-tech">
+              <span>ASP.NET Core</span>
+              <span>React</span>
+              <span>SQL Server</span>
+              <span>REST API</span>
             </div>
-            <p>Online learning platform.</p>
           </article>
 
           <article class="card project" data-reveal>
-            <div class="project-top">
-              <h3>Teleplant Detector</h3>
-              <span class="tag">API • Integration</span>
+            <h3>Teleplant Detector</h3>
+            <p>AI-powered plant disease identification system that connects farmers with agricultural support services.</p>
+            <div class="project-tech">
+              <span>Python</span>
+              <span>Machine Learning</span>
+              <span>ASP.NET Core</span>
+              <span>Azure</span>
             </div>
-            <p>Helps identify plant disease and connect farmers to local support (FAO).</p>
           </article>
 
           <article class="card project" data-reveal>
-            <div class="project-top">
-              <h3>Accounting</h3>
-              <span class="tag">API • Integration</span>
+            <h3>Accounting System</h3>
+            <p>Comprehensive accounting platform with automated financial reporting and multi-company support.</p>
+            <div class="project-tech">
+              <span>C#</span>
+              <span>ASP.NET MVC</span>
+              <span>Entity Framework</span>
+              <span>SQL Server</span>
             </div>
-            <p>Contributed endpoints and improved client-server flow for accounting platform.</p>
           </article>
         </div>
       </div>
@@ -229,7 +214,6 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>Skills</h2>
-          <p>Based on your .NET backend stack.</p>
         </div>
 
         <div class="grid two">
@@ -239,6 +223,7 @@
               <li>C#</li>
               <li>ASP.NET Core</li>
               <li>ASP.NET MVC</li>
+              <li>Blazor</li>
               <li>LINQ</li>
               <li>Entity Framework</li>
               <li>REST API</li>
@@ -265,38 +250,11 @@
         </div>
       </div>
     </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <h2>Contact</h2>
-          <p>Update your email + links.</p>
-        </div>
-
-        <div class="grid two">
-          <div class="card" data-reveal>
-            <h3>Email</h3>
-            <p>tshreesu@gmail.com</p>
-          </div>
-
-          <div class="card" data-reveal>
-            <h3>Resume</h3>
-            <p class="muted">Your resume is included as <code>resume.pdf</code>.</p>
-            <div class="hero-actions">
-              <a class="btn" href="resume.pdf" target="_blank" rel="noreferrer">View Resume</a>
-              <a class="btn" href="resume.pdf" download>Download Resume</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="year"></span> Shreesu Thapa</p>
-      <span>Back to top ↑</span>
     </div>
   </footer>
 

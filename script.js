@@ -48,3 +48,38 @@ const io = new IntersectionObserver(
   { threshold: 0.12 }
 );
 revealItems.forEach((el) => io.observe(el));
+
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.querySelector('.theme-icon');
+
+if (themeToggle && themeIcon) {
+  // Check for saved theme preference or default to dark mode
+  const currentTheme = localStorage.getItem('theme') || 'dark';
+  
+  // Apply the current theme
+  if (currentTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeIcon.textContent = '☀';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    themeIcon.textContent = '☾';
+  }
+  
+  // Toggle theme on button click
+  themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    
+    if (currentTheme === 'dark') {
+      // Switch to light mode
+      document.documentElement.removeAttribute('data-theme');
+      themeIcon.textContent = '☾';
+      localStorage.setItem('theme', 'light');
+    } else {
+      // Switch to dark mode
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeIcon.textContent = '☀';
+      localStorage.setItem('theme', 'dark');
+    }
+  });
+}
