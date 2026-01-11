@@ -5,36 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b1220" />
   <title>Shreesu Thapa — .NET Developer</title>
-  <meta name="description" content="Portfolio of Shreesu Thapa — .NET (C#) developer building APIs, integrations, and backend systems." />
+  <meta name="description" content="Portfolio of Shreesu Thapa — .NET developer building APIs, integrations, and backend systems." />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Home">
+      <div class="brand" aria-label="Home">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Shreesu</span>
-      </a>
+      </div>
 
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
       <nav class="nav" id="nav">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact" class="nav-cta">Contact</a>
+        <a data-section="about">About</a>
+        <a data-section="experience">Experience</a>
+        <a data-section="projects">Projects</a>
+        <a data-section="skills">Skills</a>
+        <a data-section="contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
-  <div id="top" class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
 
   <main id="main">
     <!-- HERO -->
@@ -50,7 +50,7 @@
 
           <p class="subtitle" data-reveal>
             I build scalable backend services, database-driven systems, and API integrations.
-            Currently working as an Associate Software Developer.
+            Currently working as an Software Developer.
           </p>
 
           <div class="hero-actions" data-reveal>
@@ -88,7 +88,7 @@
           <div class="card stats" data-reveal>
             <div class="stat">
               <div class="stat-num">.NET</div>
-              <div class="stat-label">ASP.NET Core • MVC • EF Core</div>
+              <div class="stat-label">ASP.NET Core • MVC • Blazor</div>
             </div>
             <div class="stat">
               <div class="stat-num">API</div>
@@ -142,7 +142,7 @@
         <div class="timeline">
           <div class="t-item card" data-reveal>
             <div class="t-top">
-              <h3>Associate Software Developer — Vertex Special Technology</h3>
+              <h3>Software Developer — Vertex Special Technology</h3>
               <span class="t-date">Apr 2024 — Present</span>
             </div>
             <ul>
@@ -156,7 +156,7 @@
 
           <div class="t-item card" data-reveal>
             <div class="t-top">
-              <h3>Associate Software Developer — Innovate Tech</h3>
+              <h3>Software Developer — Innovate Tech</h3>
               <span class="t-date">Jan 2023 — Apr 2024</span>
             </div>
             <ul>
@@ -199,14 +199,10 @@
         <div class="grid three">
           <article class="card project" data-reveal>
             <div class="project-top">
-              <h3>CAN Inventory Management</h3>
+              <h3>MySecond Teacher</h3>
               <span class="tag">API • Integration</span>
             </div>
-            <p>Inventory system with backend-first design and database support.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" rel="noreferrer">Code</a>
-              <a href="#" target="_blank" rel="noreferrer">Live</a>
-            </div>
+            <p>Online learning platform.</p>
           </article>
 
           <article class="card project" data-reveal>
@@ -215,22 +211,14 @@
               <span class="tag">API • Integration</span>
             </div>
             <p>Helps identify plant disease and connect farmers to local support (FAO).</p>
-            <div class="project-links">
-              <a href="#" target="_blank" rel="noreferrer">Case Study</a>
-              <a href="#" target="_blank" rel="noreferrer">Demo</a>
-            </div>
           </article>
 
           <article class="card project" data-reveal>
             <div class="project-top">
-              <h3>Accounting Enhancements</h3>
+              <h3>Accounting</h3>
               <span class="tag">API • Integration</span>
             </div>
             <p>Contributed endpoints and improved client-server flow for accounting platform.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" rel="noreferrer">Docs</a>
-              <a href="#" target="_blank" rel="noreferrer">Notes</a>
-            </div>
           </article>
         </div>
       </div>
@@ -289,11 +277,7 @@
         <div class="grid two">
           <div class="card" data-reveal>
             <h3>Email</h3>
-            <p class="muted">tshreesu@gmail.com</p>
-            <div class="copy-row">
-              <code id="emailText">tshreesu@gmail.com</code>
-              <button class="btn small" id="copyEmail">Copy</button>
-            </div>
+            <p>tshreesu@gmail.com</p>
           </div>
 
           <div class="card" data-reveal>
@@ -312,7 +296,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="year"></span> Shreesu Thapa</p>
-      <a href="#top">Back to top ↑</a>
+      <span>Back to top ↑</span>
     </div>
   </footer>
 
