@@ -99,51 +99,16 @@ themeToggle.addEventListener("click", () => {
   }
 });
 
-/* ---------- Project case-study dialog ---------- */
-const caseDialog = $("#caseDialog");
-
-if (caseDialog && typeof caseDialog.showModal === "function") {
-  let opener = null;
-
-  $$(".project").forEach((card) => {
-    const btn = $(".project-open", card);
-    btn.addEventListener("click", () => {
-      opener = btn;
-      $("#caseMeta").textContent = $(".project-meta", card).textContent;
-      $("#caseTitle").textContent = $("h3", card).textContent;
-      $("#caseDesc").textContent = $(".project-body > p:not(.project-meta)", card).textContent;
-      $("#caseDetail").innerHTML = $(".project-detail", card).innerHTML;
-
-      const visual = $("#caseVisual");
-      visual.innerHTML = $(".project-visual", card).innerHTML;
-      visual.dataset.tone = card.dataset.tone;
-
-      caseDialog.showModal();
-    });
-  });
-
-  $("#caseClose").addEventListener("click", () => caseDialog.close());
-  // Click on the backdrop (the dialog element itself) closes it.
-  caseDialog.addEventListener("click", (e) => {
-    if (e.target === caseDialog) caseDialog.close();
-  });
-  caseDialog.addEventListener("close", () => opener && opener.focus());
-} else {
-  // Very old browsers: show the details inline instead of in a dialog.
-  $$(".project").forEach((card) => {
-    $(".project-detail", card).hidden = false;
-    $(".project-open", card).hidden = true;
-  });
-}
-
 /* ---------- Contact form ----------
-   No backend is configured, so a valid submission opens the visitor's email
-   app with the message pre-filled. Nothing is sent from this page itself. */
-const CONTACT_EMAIL = "tshreesu@gmail.com";
+   Validates, then posts to Web3Forms, which emails the message to the address
+   the access key was created for. Get a key at https://web3forms.com (free,
+   it is meant to be public) and paste it below. */
+const WEB3FORMS_KEY = "c7326964-ca19-4f39-8075-3380897c1d5d";
 const form = $("#contactForm");
 
 if (form) {
   const status = $("#formStatus");
+  const submitBtn = $("#formSubmit");
   const rules = {
     name: (v) => (v.length >= 2 ? "" : "Please enter your name."),
     email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please enter a valid email address."),
@@ -158,6 +123,11 @@ if (form) {
     return !error;
   }
 
+  function setStatus(text, kind) {
+    status.textContent = text;
+    status.className = "form-status" + (kind ? " is-" + kind : "");
+  }
+
   const inputs = Object.keys(rules).map((name) => form.elements[name]);
   inputs.forEach((input) => {
     input.addEventListener("blur", () => validateField(input));
@@ -166,26 +136,53 @@ if (form) {
     });
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    status.textContent = "";
-    status.className = "form-status field-full";
+    setStatus("");
 
     const invalid = inputs.filter((input) => !validateField(input));
     if (invalid.length) {
       invalid[0].focus();
       return;
     }
+    // Honeypot: real visitors never fill this hidden field.
+    if (form.elements.botcheck.value) return;
 
     const v = Object.fromEntries(inputs.map((i) => [i.name, i.value.trim()]));
-    const body = `${v.message}\n\n— ${v.name}\n${v.email}`;
-    window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(body)}`;
+    submitBtn.disabled = true;
+    setStatus("Sending…");
 
-    status.classList.add("is-ok");
-    status.innerHTML =
-      `Your email app should now be open with the message ready — press send there to deliver it. ` +
-      `If nothing opened, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> directly.`;
+    // Never leave the visitor waiting on a slow or unreachable service.
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 15000);
+
+    try {
+      if (!WEB3FORMS_KEY) throw new Error("Contact form access key is not set");
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: abort.signal,
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          name: v.name,
+          email: v.email,
+          subject: "Portfolio: " + v.subject,
+          message: v.message,
+          from_name: "Portfolio contact form",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success !== true) throw new Error(data.message || "Send failed");
+
+      form.reset();
+      inputs.forEach((i) => i.removeAttribute("aria-invalid"));
+      setStatus("Message sent. Thank you.", "ok");
+    } catch (err) {
+      setStatus("Couldn't send. Please email me directly.", "err");
+    } finally {
+      clearTimeout(timer);
+      submitBtn.disabled = false;
+    }
   });
 }
 
